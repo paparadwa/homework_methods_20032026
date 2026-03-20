@@ -13,20 +13,22 @@ public class Main {
     //task 2
     public static String chooseVersion(int clientOS, int year) {
         int currentYear = LocalDate.now().getYear();
-        if (clientOS == 0 && year >= currentYear) {
-            return "Установите версию приложения для iOS по ссылке";
+        switch (clientOS) {
+            case 0:
+                if (year >= currentYear) {
+                    return "Установите версию приложения для iOS по ссылке";
+                } else {
+                    return "Установите облегченную версию приложения для iOS по ссылке";
+                }
+            case 1:
+                if (year >= currentYear) {
+                    return "Установите версию приложения для Android по ссылке";
+                } else {
+                    return "Установите облегченную версию приложения для Android по ссылке";
+                }
+            default:
+                return "Неизвестная операционная система";
         }
-        if (clientOS == 0 && year < currentYear) {
-            return "Установите облегченную версию приложения для iOS по ссылке";
-        }
-        if (clientOS == 1 && year >= currentYear) {
-            return "Установите версию приложения для Android по ссылке";
-        }
-        if (clientOS == 1 && year < currentYear) {
-            return "Установите облегченную версию приложения для Android по ссылке";
-        }
-        return "Неизвестная операционная система"; /*по заданию не просили, но иначе метод не будет работать,
-        если введут некорректную операционную систему*/
     }
 
     //task 3
